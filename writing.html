@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing — Sushma Daggubati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Writing archive page styles ── */
+    .archive-hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid hsl(var(--divider));
+    }
+
+    .archive-hero .section-label {
+      margin-bottom: 12px;
+    }
+
+    .archive-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: hsl(var(--foreground));
+      margin-bottom: 16px;
+    }
+
+    .archive-sub {
+      font-size: 15px;
+      color: hsl(var(--text-secondary));
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      padding: 28px 0;
+      border-bottom: 1px solid hsl(var(--divider));
+      background-color: hsl(var(--background));
+      position: sticky;
+      top: 60px;
+      z-index: 50;
+    }
+
+    .filter-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: calc(var(--radius) * 2);
+      border: 1px solid hsl(var(--border));
+      background: transparent;
+      font-size: 13px;
+      font-weight: 400;
+      color: hsl(var(--muted-foreground));
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .filter-btn:hover {
+      color: hsl(var(--foreground));
+      border-color: hsl(var(--foreground) / 0.3);
+    }
+
+    .filter-btn.active {
+      background-color: hsl(var(--foreground));
+      color: hsl(var(--background));
+      border-color: hsl(var(--foreground));
+    }
+
+    /* Archive grid */
+    .archive-section {
+      padding: 56px 0 96px;
+    }
+
+    .archive-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .archive-count {
+      font-size: 13px;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      min-height: 400px;
+    }
+
+    /* Empty state */
+    .archive-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 0;
+      color: hsl(var(--muted-foreground));
+      font-size: 15px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 56px;
+    }
+
+    .pagination-btn {
+      padding: 8px 18px;
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+      background-color: hsl(var(--secondary));
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .pagination-pages {
+      display: flex;
+      gap: 4px;
+    }
+
+    .page-num {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: hsl(var(--muted-foreground));
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .page-num:hover {
+      background-color: hsl(var(--secondary));
+      color: hsl(var(--foreground));
+    }
+
+    .page-num.active {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: hsl(var(--muted-foreground));
+      transition: color 0.15s;
+      margin-bottom: 20px;
+    }
+
+    .back-link:hover { color: hsl(var(--foreground)); }
+
+    @media (max-width: 900px) {
+      .archive-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .archive-grid { grid-template-columns: 1fr; }
+      .archive-hero { padding: 48px 0 32px; }
+      .filter-bar { top: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo">Sushma Daggubati</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="writing.html" style="color:hsl(var(--foreground))">Writing</a></li>
+        <li><a href="index.html#philosophy">Philosophy</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Connect</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="archive-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <p class="section-label">Writing</p>
+      <h1 class="archive-title">Ideas worth sharing.</h1>
+      <p class="archive-sub">Essays on payments, fintech infrastructure, AI, and the product decisions that shape how money moves.</p>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="container filter-inner">
+      <span class="filter-label">Filter</span>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Forbes">Forbes</button>
+      <button class="filter-btn" data-filter="Payments Dive">Payments Dive</button>
+    </div>
+  </div>
+
+  <!-- ARCHIVE -->
+  <div class="archive-section">
+    <div class="container">
+      <div class="archive-meta">
+        <span class="archive-count" id="archive-count"></span>
+      </div>
+      <div class="archive-grid" id="archive-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-name">Sushma Daggubati</span>
+      <span class="footer-copy">© 2026 · Payments Product Manager</span>
+      <div class="footer-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="writing.html">Writing</a>
+        <a href="index.html#contact">Connect</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script>
+    const PER_PAGE = 9;
+    let currentFilter = 'all';
+    let currentPage = 1;
+
+    function filteredArticles() {
+      if (currentFilter === 'all') return ARTICLES;
+      return ARTICLES.filter(a => a.publication === currentFilter);
+    }
+
+    function renderCard(article) {
+      const pubClass = article.publication === 'Forbes' || article.publication === 'Payments Dive'
+        ? 'article-publication'
+        : 'article-publication article-publication--coming';
+      return `
+        <article class="article-card">
+          <div class="article-source">
+            <span class="${pubClass}">${article.publication}</span>
+            <span class="article-date">${article.date}</span>
+          </div>
+          <h3 class="article-title">${article.title}</h3>
+          <p class="article-excerpt">${article.excerpt}</p>
+          <a href="${article.url}" target="_blank" rel="noopener" class="article-link">Read on ${article.publication} →</a>
+        </article>`;
+    }
+
+    function render() {
+      const articles = filteredArticles();
+      const totalPages = Math.max(1, Math.ceil(articles.length / PER_PAGE));
+      currentPage = Math.min(currentPage, totalPages);
+
+      const start = (currentPage - 1) * PER_PAGE;
+      const pageArticles = articles.slice(start, start + PER_PAGE);
+
+      const grid = document.getElementById('archive-grid');
+      const count = document.getElementById('archive-count');
+      const pag = document.getElementById('pagination');
+
+      // Count
+      count.textContent = articles.length === 1
+        ? '1 article'
+        : `${articles.length} articles`;
+
+      // Grid
+      if (pageArticles.length === 0) {
+        grid.innerHTML = '<p class="archive-empty">No articles found for this filter.</p>';
+      } else {
+        grid.innerHTML = pageArticles.map(renderCard).join('');
+      }
+
+      // Pagination — only show if more than one page
+      if (totalPages <= 1) {
+        pag.innerHTML = '';
+        return;
+      }
+
+      let pagHtml = `<button class="pagination-btn" id="prev-btn" ${currentPage === 1 ? 'disabled' : ''}>← Prev</button>`;
+      pagHtml += '<div class="pagination-pages">';
+      for (let i = 1; i <= totalPages; i++) {
+        pagHtml += `<button class="page-num ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+      }
+      pagHtml += '</div>';
+      pagHtml += `<button class="pagination-btn" id="next-btn" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>`;
+      pag.innerHTML = pagHtml;
+
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      });
+      document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentPage < totalPages) { currentPage++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      });
+      pag.querySelectorAll('.page-num').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPage = parseInt(btn.dataset.page);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        currentPage = 1;
+        render();
+      });
+    });
+
+    // Mobile nav
+    const hamburger = document.querySelector('.nav-hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => navLinks.classList.toggle('nav-open'));
+    }
+
+    render();
+  </script>
+</body>
+</html>
